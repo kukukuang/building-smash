@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #tr{margin:0 0 10px;font-size:14.5px;text-align:center;text-wrap:balance}#tr b{color:var(--sun)}
 #nx{margin:2px 0 8px;font-size:14px;text-align:center}
 #rsk{margin:2px 0 10px;text-align:center;font-size:14.5px;opacity:.85}
-#pl{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px;margin:8px 0 10px}#pl span{background:#2b231e;border-radius:10px;padding:5px 10px;line-height:1.35}#pl i{font-style:normal;display:block;font-size:13px;opacity:.85}#pl b{color:var(--sun)}#fvw{position:relative}#sp{position:absolute;left:0;right:0;top:9px;margin:auto;width:fit-content;max-width:88%;background:#fff6e6;color:#2a1a10;border-radius:14px;padding:6px 13px 7px;font-size:15px;line-height:1.35;font-weight:600;word-break:keep-all;text-align:center;text-wrap:balance;pointer-events:none}#sp b{color:#a8321a;margin-right:7px}#sp::after{content:'';position:absolute;left:calc(50% - 8px);bottom:-9px;border:8px solid transparent;border-top:10px solid #fff6e6;border-bottom:0}#sp.win{background:#ffe7a8}#sp.win::after{border-top-color:#ffe7a8}#sp.pop{animation:spp .22s ease-out}@keyframes spp{from{transform:scale(.8);opacity:0}}@media(prefers-reduced-motion:reduce){#sp.pop{animation:none}}#forge #fv{height:clamp(240px,38vh,360px)}.ov p,#forge p{word-break:keep-all}
+#pl{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px;margin:8px 0 10px}#pl span{background:#2b231e;border-radius:10px;padding:5px 10px;line-height:1.35}#pl i{font-style:normal;display:block;font-size:13px;opacity:.85}#pl b{color:var(--sun)}#fvw{position:relative;overflow:hidden;border-radius:18px}#sp{position:absolute;left:9px;right:9px;bottom:9px;background:#150d09e8;color:#fff1dc;border:1.5px solid #b9783a;border-radius:12px;padding:7px 12px 8px;font-size:15px;line-height:1.4;font-weight:600;word-break:keep-all;text-wrap:pretty;pointer-events:none}#sp b{color:#ffb35c;margin-right:8px}#sp.win{border-color:#ffd45e;color:#ffe9a8}#sp.lose{border-color:#ff6a4a}#sp.pop{animation:spp .22s ease-out}@keyframes spp{from{transform:translateY(8px);opacity:0}}@media(prefers-reduced-motion:reduce){#sp.pop{animation:none}}#forge #fv{height:clamp(250px,40vh,400px)}.ov p,#forge p{word-break:keep-all}
 .bagc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.bagc div{background:#2b231e;border-radius:14px;padding:12px 6px;text-align:center;line-height:1.35}.bagc b{display:block;font:400 28px "Black Han Sans",sans-serif}.bagc span{font-size:14px;word-break:keep-all}.bagc .sub{margin-top:8px;padding:0 8px;min-height:44px;width:100%;font-size:14.5px}
 #bres{min-height:52px;text-align:center;font-size:17px;margin:12px 0;text-wrap:balance}#bres.rare{color:#8fefff;font:400 26px "Black Han Sans",sans-serif}#bcv{display:block;width:150px;height:120px;margin:0 auto}
 #en{width:100%;padding:0 12px}
@@ -934,7 +934,7 @@ function bagUI(){const cell=(n,c,b='')=>`<div><b>${N(c)}</b><span>${n}</span>${b
   <div class="bagc" style="grid-template-columns:1fr 1fr">${cell('무기 파편',sv.shard,`<button class="sub" data-o="ex" ${sv.shard>=20?'':'disabled'}>20개로 상자 1개</button>`)}${cell('지금까지 연 상자',sv.bo)}</div>
   <p>보스 건물을 철거하면 50% 확률로 상자가 나와요.</p><p style="font-size:15px">상자 확률: 파괴 방지권 1%, 하락 방지권 1%, 강화 +1권 1%, 무기 파편 12%, 코인 85%</p><p style="font-size:15px">방지권은 강화 탭에서 켜 두면 필요할 때만 한 장씩 쓰여요.</p>`}
 $('t-bag').onclick=e=>{const o=e.target.closest('[data-o]')?.dataset.o;if(!o||fa)return;if(o==='up'){if(sv.up<1||sv.w.lv>=MAX)return;sv.up--;sv.w.lv++;sv.w.luck=0;save();snd.win();boxArt(2);$('bres').className='rare';$('bres').textContent=`+${sv.w.lv} ${wname(sv.w)}!`;forgeUI()}else if(o==='ex'){if(sv.shard<20)return;sv.shard-=20;sv.box++;save();snd.keep();bagUI()}else openBox(+o)};
-function openForge(){boxArt(0);$('bres').className='';$('bres').textContent=sv.box?'열지 않은 상자가 있어요.':'';audio();back=mode==='title'?'title':mode==='over'?'over':'pause';mode='forge';tab='up';msg='';sure='';show('forge');talk(sv.w.lv<MAX&&sv.coin<cost(sv.w.lv)?'poor':'hi');forgeUI()}
+function openForge(){loadArt();boxArt(0);$('bres').className='';$('bres').textContent=sv.box?'열지 않은 상자가 있어요.':'';audio();back=mode==='title'?'title':mode==='over'?'over':'pause';mode='forge';tab='up';msg='';sure='';show('forge');talk(sv.w.lv<MAX&&sv.coin<cost(sv.w.lv)?'poor':'hi');forgeUI()}
 function closeForge(){if(fa)return;mode=back;save();titleUI();hud();show(back==='pause'?'paused':back)}
 function enhance(){const w=sv.w,l=w.lv;if(fa||l>=MAX||sv.coin<cost(l))return;audio();sv.coin-=cost(l);const[s,h,f0]=chance(),q=R(100);let r=q<s?'win':q<s+h?'keep':q<s+h+f0?'drop':'lose',nw={...w},m='';
   if(r==='lose'&&$('ut').checked&&sv.tick>0){sv.tick--;r='save'}if(r==='drop'&&$('ud').checked&&sv.dg>0){sv.dg--;r='hold'}
@@ -945,11 +945,40 @@ function enhance(){const w=sv.w,l=w.lv;if(fa||l>=MAX||sv.coin<cost(l))return;aud
   /* 결과는 연출 전에 저장한다 */
   if(big)m='대성공! '+m;if(r==='win'&&PS[l]<=20)m=`${PS[l]}%를 뚫었어요! `+m;
   sv.w=nw;save();sv.w=w;const hd=sv.fast?[.06,.17,.36]:l>=9?[.4,.66,1.62]:[.4,.66,1.36];fa={t:0,n:0,r,nw,m,q,h:hd,ev:r==='win'&&form(nw.lv)>form(l),T:sv.fast?.48:l>=9?1.86:1.6};msg='두드리는 중...';sure='';talk('hit');forgeUI()}
+/* 대장간 일러스트. 그림을 못 불러오면 코드로 그린 장면을 대신 쓴다 */
+const ART={},ARN=['idle','hit','win','lose','keep','drop'];let artS=0,aP='idle',aQ='idle',aT=1;
+function loadArt(){if(artS)return;artS=1;let n=0;ARN.forEach(k=>{const i=new Image();i.onload=()=>{ART[k]=i;if(++n===ARN.length)artS=2};i.onerror=()=>{artS=3};i.src='smith/'+k+'.webp'})}
+setTimeout(loadArt,1200);
+function artForge(dt,x,w,h,d){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#120b08';x.fillRect(0,0,w,h);moodT+=dt;ev=Math.max(0,ev-dt);const k=sv.w,t=tier(),FF=form(k.lv);
+  /* 그림 고르기: 두드릴 때는 치켜든 그림과 내려친 그림을 번갈아 쓴다 */
+  let pic='idle';if(fa){const nx=fa.h[fa.n],since=fa.n?fa.t-fa.h[fa.n-1]:9;pic=fa.n>=fa.h.length||since<Math.min(.13,((nx??9)-(fa.h[fa.n-1]??0))*.5)?'hit':'idle'}else if(moodT<5&&ART[mood])pic=mood==='hit'?'idle':mood;
+  if(pic!==aQ){aP=aQ;aQ=pic;aT=0}aT=Math.min(1,aT+dt/(pic==='hit'?.02:fa?.07:.2));
+  const j=fa?.j||0,iw=1080,ih=814,s0=Math.max(w/iw,h/ih),s=s0*(1+.003*Math.sin(time*1.6)+j*.02),W1=iw*s,H1=ih*s,ox=(w-W1)*.55+(calm?0:R(-1,1)*j*2.5),oy=(h-H1)*.35+j*3,PX=u=>ox+u*W1,PY=v=>oy+v*H1,put=(n,a)=>{if(!ART[n]||a<=0)return;x.globalAlpha=a;x.drawImage(ART[n],ox,oy,W1,H1)};
+  if(aT<1)put(aP,1);put(aQ,aT);x.globalAlpha=1;
+  /* 화덕과 횃불의 일렁임, 불티 */
+  x.globalCompositeOperation='lighter';const gl=(X,Y,r,a,c)=>{const g=x.createRadialGradient(X,Y,2,X,Y,r);g.addColorStop(0,c);g.addColorStop(1,'#ff4a1000');x.globalAlpha=a;x.fillStyle=g;x.fillRect(X-r,Y-r,r*2,r*2)};
+  gl(PX(.07),PY(.58),W1*.34,.2+.09*Math.sin(time*9)+.05*Math.sin(time*23),'#ff8a2c');gl(PX(.905),PY(.2),W1*.15,.2+.09*Math.sin(time*11+2),'#ffa040');
+  for(let i=0;i<12;i++){const u=(time*.16+i*.137)%1;x.globalAlpha=(1-u)*.85;x.fillStyle=i%3?'#ffb45c':'#ff7a2c';x.fillRect(PX(.04+.2*((i*.37)%1))+Math.sin(time*1.7+i*2)*8+u*w*.16,PY(.62)-u*h*.62,2.2,2.2)}
+  const ax=PX(.565),ay=PY(.622),ry=ev>0?1:FF>=4?.16+FF*.02:0;
+  if(ry){x.save();x.translate(ax,ay-8);x.rotate(time*.3);const R1=w*.75,g2=x.createRadialGradient(0,0,8,0,0,R1*(.4+.55*ry));g2.addColorStop(0,EL[k.e].c);g2.addColorStop(1,EL[k.e].c+'00');x.fillStyle=g2;x.globalAlpha=ry*.42;for(let i=0;i<12;i++){x.beginPath();x.moveTo(0,0);x.arc(0,0,R1,i*.5236,i*.5236+.17);x.fill()}x.restore()}
+  if(t){const z=W1*(.24+t*.05)+Math.sin(time*4)*6;x.globalAlpha=.38;x.drawImage(ge[k.e],ax-z/2,ay-z/2-6,z,z)}
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';
+  /* 모루 위의 무기. 손잡이가 장갑 쪽을 향한다 */
+  {const fz=1+k.lv*.016,q0=WP[k.k].len,bk=k.k>2&&k.k<6?44:16,th=[14,16,14,36,34,20,18][k.k]*(.5+FF/16),sc=Math.min(1.7,W1*.42/((q0+bk+th*.6)*fz),H1*.21/(56*fz))*(1+Math.max(0,ev-1.5)*.6),X=PX(.755),Y=ay-Math.min(6,th*.26)*sc;
+    x.fillStyle='#0009';x.beginPath();x.ellipse(PX(.62),PY(.634),W1*.115,3.5,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(.015);x.scale(-sc,sc);x.translate(bk*fz,0);weapon(x,k,time);x.restore()}
+  if(aQ==='hit'){/* 망치는 무기보다 앞에 */x.save();x.beginPath();x.moveTo(PX(.49),PY(.46));x.lineTo(PX(.572),PY(.455));x.lineTo(PX(.572),PY(.598));x.lineTo(PX(.503),PY(.6));x.lineTo(PX(.497),PY(.55));x.lineTo(PX(.44),PY(.545));x.lineTo(PX(.44),PY(.49));x.lineTo(PX(.49),PY(.5));x.clip();put('hit',1);x.restore();x.globalAlpha=1}
+  if(fa){const u=C(fa.t/fa.T,0,1);x.globalCompositeOperation='lighter';x.save();x.translate(ax,ay);x.scale(1,.24);gl(0,0,W1*.27,.25+.6*u,'#ff9a3a');x.restore();if(j>.05)gl(PX(.535),PY(.61),W1*.2*(.5+j*.5),j*.95,'#fff0b0');x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+  x.save();x.translate(PX(.535),PY(.61));x.globalCompositeOperation='lighter';x.lineCap='round';for(const q of fp){q.t+=dt;q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;x.globalAlpha=Math.max(0,1-q.t/q.l);x.strokeStyle=q.c;x.lineWidth=2.6;x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.x-q.vx*.03,q.y-q.vy*.03);x.stroke()}fp=fp.filter(q=>q.t<q.l);x.restore();
+  const say2=(s,X,Y,z,a,rot,c)=>{x.save();x.translate(X,Y);x.rotate(rot);x.globalAlpha=a;x.font=`${z}px "Black Han Sans",sans-serif`;x.textAlign='center';x.lineJoin='round';x.lineWidth=8;x.strokeStyle='#140e0c';x.strokeText(s,0,0);x.fillStyle=c;x.fillText(s,0,0);x.restore()};
+  tg.forEach(q=>{q.t+=dt;const u=q.t/.55,B1=q.z>40;if(u<1)say2(q.s,w*(B1?.8:q.a<-.1?.74:.86),h*(B1?.4:q.a<-.1?.47:.4)-u*14,q.z*(1+.7*Math.max(0,1-q.t*12)),C((1-u)*2.5,0,1),B1?-.08:.1,'#ffd28a')});tg=tg.filter(q=>q.t<.55);
+  if(ev>0)say2(wname(k),w/2,h-76,34,C((1.9-ev)*6,0,1)*C(ev*3,0,1),0,'#fff6e6');
+  if(fl>0&&!calm){x.globalAlpha=fl*.6;x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.globalAlpha=1}
 function forgeDraw(dt){const w=fv.clientWidth,h=fv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w)return;if(fv.width!==Math.round(w*d)||fv.height!==Math.round(h*d)){fv.width=Math.round(w*d);fv.height=Math.round(h*d)}time+=dt;const x=fc;let jolt=0;
   if(fa){fa.t+=dt;const hits=fa.h;if(fa.n<hits.length&&fa.t>hits[fa.n]){fa.n++;fa.j=1;const Z=fa.n===3;snd.anvil();if(Z)noise(200,4000,.18,.16);tg.push({t:0,x:[-96,-66,-92][fa.n-1],y:[-46,-78,-84][fa.n-1],z:Z?46:30,s:Z?'땅!':'땅',a:[-.2,-.06,-.14][fa.n-1]});if(Z)fl=Math.max(fl,.22);for(let i=0;i<26;i++)fp.push({x:0,y:0,vx:R(-420,420),vy:R(-430,-40),t:0,l:R(.3,.7),c:'#ffb45c'})}
     fa.j=(fa.j||0)*Math.exp(-dt*14);jolt=fa.j*7;
     if(fa.t>fa.T){const f=fa;fa=null;sv.w=f.nw;msg=f.m;snd[f.r==='save'||f.r==='hold'?'guard':f.r==='drop'?'keep':f.r]();const col=f.r==='win'?EL[sv.w.e].c:f.r==='lose'?'#c9d4da':'#a99c92';for(let i=0;i<(f.r==='win'||f.r==='lose'?90:18);i++)fp.push({x:R(-60,60),y:R(-20,10),vx:R(-560,560),vy:R(-560,160),t:0,l:R(.5,1.2),c:i%3?col:'#fff'});fv.dataset.f=f.r;talk(f.r==='hold'?'save':f.r);ev=f.ev?1.9:0;if(f.ev)snd.ult();fl=f.r==='win'?1:f.r==='lose'?.6:0;forgeUI()}}
   fl=Math.max(0,fl-dt*2);
+  if(artS<3)return artForge(dt,x,w,h,d);
   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(shopBg(w,h,d),0,0);x.setTransform(d,0,0,d,0,0);
   const k=sv.w,t=tier(),FF=form(k.lv),q=h/290,F=w*.27,fy=h*.8,cx=w/2,ms=h/276,my=h*.505,ay=my+67*ms;ev=Math.max(0,ev-dt);
   /* 화덕과 횃불의 불 */const hot=fa?1.25:1,ax=F*.45,ar=F*.37,flame=(X,Y,W,H,o)=>{for(const[c0,z]of[['#c22c14',1],['#ff7a22',.76],['#ffc548',.5],['#fff3c0',.26]]){const W1=W*z,H1=H*(.3+z*.7)*(1+.1*Math.sin(time*11+o+z*4)),b=Math.sin(time*7+o)*W*.22;x.fillStyle=c0;x.beginPath();x.moveTo(X-W1,Y);x.bezierCurveTo(X-W1*1.25,Y-H1*.45,X-W1*.2+b*.4,Y-H1*.55,X+b,Y-H1);x.bezierCurveTo(X+W1*.3+b*.3,Y-H1*.6,X+W1*1.25,Y-H1*.4,X+W1,Y);x.quadraticCurveTo(X,Y+W1*.35,X-W1,Y);x.fill()}};
