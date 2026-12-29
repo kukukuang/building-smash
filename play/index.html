@@ -472,6 +472,14 @@ const FN=[['녹슨 검','강철 검','여명검','룬 새긴 검','기사왕의 
 const PAL=[['#6b4a38','#b08d70','#5a4636'],['#7c909c','#f2f8fa','#4a5a64'],['E','#ffffff','#ffd28a'],['#1c2730','#5f7686','#ffd28a'],['#c9b48a','#fffdf2','#f0b12d'],['#6f93b8','#f3fbff','#ffe08a'],['E','#ffffff','#fff3c0'],['#0d1430','#33509a','#ffe08a'],['#ffd76a','#ffffff','#ffffff']];
 const lite=(x,f)=>{x.save();x.globalCompositeOperation='lighter';f();x.restore()};
 function star(x,X,Y,r,c,a=0){x.fillStyle=c;x.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.3:r,b=a+i*Math.PI/4;x.lineTo(X+Math.cos(b)*q,Y+Math.sin(b)*q)}x.closePath();x.fill()}
+/* 무기 그림. 무기 하나가 한 장(3x3칸, 단계 순서)이고 처음 쓸 때 받는다. 못 받으면 코드로 그린다 */
+const WM={0: [600, 428, 213], 1: [600, 368, 197], 2: [600, 436, 218], 3: [600, 352, 174], 4: [600, 412, 205], 5: [600, 314, 166], 6: [600, 345, 193]},WX=[[-16,96],[-16,92],[-15,60],[-42,106],[-20,100],[-48,122],[-17,116]],WI=[];
+function wImg(k){if(!WI[k]){const i=WI[k]=new Image();i.onload=()=>{if(typeof forgeUI==='function'&&mode==='forge'&&tab==='shop')forgeUI()};i.src='weapons/'+k+'.webp'}return WI[k].complete&&WI[k].naturalWidth?WI[k]:null}
+function wSpr(x,k,F){const i=wImg(k);if(!i)return false;const[cw,ch,ax]=WM[k],[a,b]=WX[k],s=(b-a)/cw;x.imageSmoothingQuality='high';x.drawImage(i,(F%3)*cw,(F/3|0)*ch,cw,ch,a,-ax*s,cw*s,ch*s);return true}
+/* 그림 무기의 속성 효과: 불티, 서리, 번개 */
+function wElem(x,w,F,b0,sp,ec,time,tr){lite(x,()=>{const n=4+F,im=ge[w.e];if(w.e!==1)for(let i=0;i<n;i++){const u=(time*(w.e?.55:1.15)+i*.37)%1,X=b0+sp*((i*.618)%1)-(w.e?0:u*14),sg=i%2?1:-1,Y=sg*(5+F*1.1+u*(w.e?8:20+F)),z=(w.e?9:13)*(1-u*.5)+F*.6;x.globalAlpha=Math.sin(Math.PI*u)*.95;x.drawImage(im,X-z/2,Y-z/2,z,z);x.fillStyle='#fff';x.beginPath();x.arc(X,Y,1.1+(1-u),0,7);x.fill()}
+  else for(let i=0;i<1+(F>>1);i++){x.strokeStyle=i%2?'#fff':'#ffe34d';x.lineWidth=i%2?1.1:2;x.globalAlpha=R(.25,.95);const o=R(0,.35),p=R(.6,1);x.beginPath();for(let j=0;j<=6;j++)x.lineTo(b0+sp*L(o,p,j/6),(i%2?1:-1)*R(3,9+F*2));x.stroke()}
+  if(F>=4)for(let i=0;i<F-1;i++){const u=time*1.3+i*1.9;star(x,b0+sp*((i*.41+.1)%1),Math.sin(i*2.7)*(8+F*2),2.5+2.6*Math.max(0,Math.sin(u*2)),i%2?'#fff':tr,u*.4)}})}
 function weapon(x,w,time){const k=w.k,F=form(w.lv),ec=EL[w.e].c,l=WP[k].len,P0=PAL[F],a=P0[0]==='E'?ec:P0[0],b=P0[1],tr=P0[2],z=1+w.lv*.016,big=F/8;
   /* 장식의 기준점: 손잡이 끝과 무기 머리 */
   const gx=k===3||k===4?l-10:k===5?l-28:k===1?28:6,b0=k===3?l-14:k===4?l-26:k===5?l-26:k===1?26:12,sp=l-b0;
@@ -480,12 +488,13 @@ function weapon(x,w,time){const k=w.k,F=form(w.lv),ec=EL[w.e].c,l=WP[k].len,P0=P
   /* 후광 문양 */
   if(F>=7){x.save();x.translate(gx,0);x.rotate(time*.9);x.strokeStyle=ec;x.lineWidth=1.6;x.globalAlpha=.9;const r=27+F;x.beginPath();x.arc(0,0,r,0,7);x.moveTo(r-6,0);x.arc(0,0,r-6,0,7);x.stroke();for(const q of F>7?[0,1,2]:[0,1]){x.beginPath();for(let i=0;i<4;i++){const u=q*Math.PI/4+i*Math.PI/2;x.lineTo(Math.cos(u)*(r-6),Math.sin(u)*(r-6))}x.closePath();x.stroke()}x.restore()}
   /* 빛의 날개 */
-  if(F>=6){const f=Math.sin(time*5)*.1;lite(x,()=>{for(const s of[-1,1])for(let i=0;i<3+(F>7);i++){x.save();x.translate(gx,0);x.scale(1,s);x.rotate(2.0+i*.36+f);const L0=34+F*2-i*5;x.globalAlpha=.85-i*.13;const g=x.createLinearGradient(0,0,L0,0);g.addColorStop(0,'#fff');g.addColorStop(.4,ec);g.addColorStop(1,ec+'00');x.fillStyle=g;x.beginPath();x.moveTo(0,-3);x.quadraticCurveTo(L0*.5,-10,L0,0);x.quadraticCurveTo(L0*.5,3,0,4);x.fill();x.restore()}})}
+  if(F>=6&&!wImg(k)){const f=Math.sin(time*5)*.1;lite(x,()=>{for(const s of[-1,1])for(let i=0;i<3+(F>7);i++){x.save();x.translate(gx,0);x.scale(1,s);x.rotate(2.0+i*.36+f);const L0=34+F*2-i*5;x.globalAlpha=.85-i*.13;const g=x.createLinearGradient(0,0,L0,0);g.addColorStop(0,'#fff');g.addColorStop(.4,ec);g.addColorStop(1,ec+'00');x.fillStyle=g;x.beginPath();x.moveTo(0,-3);x.quadraticCurveTo(L0*.5,-10,L0,0);x.quadraticCurveTo(L0*.5,3,0,4);x.fill();x.restore()}})}
   const met=h=>{const g=x.createLinearGradient(0,-h,0,h);if(F===8){const u=(time*.6)%1;g.addColorStop(0,'#ffd76a');g.addColorStop(.35,'#fff');g.addColorStop(C(.4+u*.3,.4,.7),ec);g.addColorStop(.75,'#fff');g.addColorStop(1,'#ffb84d')}else{g.addColorStop(0,a);g.addColorStop(.42,b);g.addColorStop(.56,b);g.addColorStop(1,a)}return g};
   const line=(c='#10151b99',q=1.2)=>{x.strokeStyle=F===7?ec:c;x.lineWidth=F===7?1.8:q;x.stroke()};
   const grip=(p,q,h)=>{x.fillStyle=F>3?'#2a1a3a':'#3a2418';x.fillRect(p,-h,q-p,h*2);x.fillStyle=F>1?tr:'#8a6a4a';for(let i=p+2;i<q-2;i+=5)x.fillRect(i,-h,1.8,h*2);x.beginPath();x.arc(p,0,h+1+big*2,0,7);x.fill()};
   const pole=(p,q,h)=>{const g=x.createLinearGradient(0,-h,0,h);const c=F<2?['#a87848','#6d421e']:F<4?['#8c3a2c','#4a1a14']:F<7?['#fff3d0','#c08a2a']:['#5a6fc0','#141c44'];g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);x.fillStyle=g;x.fillRect(p,-h,q-p,h*2);if(F>1){x.fillStyle=tr;for(const u of[0,.35,.7,.96])x.fillRect(p+(q-p)*u,-h-1.2,3.5,h*2+2.4)}x.fillStyle=F>1?tr:'#6d421e';x.beginPath();x.arc(p,0,h+1.4,0,7);x.fill()};
   const guard=(X,s)=>{x.fillStyle=tr;x.beginPath();if(F<2)x.rect(X-2,-s,5,s*2);else if(F<4){x.moveTo(X-3,-s-2);x.quadraticCurveTo(X+7,-s*.4,X+3,0);x.quadraticCurveTo(X+7,s*.4,X-3,s+2);x.quadraticCurveTo(X-1,0,X-3,-s-2)}else for(const q of[-1,1]){x.moveTo(X-4,0);x.lineTo(X+2,q*(s+7));x.lineTo(X+12,q*(s+10));x.lineTo(X+7,q*(s+3));x.lineTo(X+15,q*(s+2));x.lineTo(X+8,q*(s*.4));x.lineTo(X+8,0);x.closePath()}x.fill();line()};
+  const pic=wSpr(x,k,F);if(!pic){
   if(k===0||k===2||k===6){const h=(k===2?4.6:k===6?5.6:3.8)+F*(k===2?.55:.85);grip(-14,4,3.2);
     x.beginPath();const pt=(...v)=>{for(let i=0;i<v.length;i+=2)x.lineTo(v[i],v[i+1])};
     if(k===6){x.moveTo(9,-h);const n=4+(F>3);for(let i=0;i<n;i++){const X=22+i*(l-44)/n;pt(X,-h-1,X+3,-h-6-F,X+12,-h)}x.lineTo(l-14,-h*.8);x.quadraticCurveTo(l-2,-2,l+4+F,7+F*.6);x.quadraticCurveTo(l-24,h*1.5,9,h)}
@@ -514,7 +523,9 @@ function weapon(x,w,time){const k=w.k,F=form(w.lv),ec=EL[w.e].c,l=WP[k].len,P0=P
   if(F>=2&&k<3||F>=2&&k===6){const X=k===1?20:6;x.fillStyle=tr;x.beginPath();x.arc(X,0,5+big*2,0,7);x.fill();x.fillStyle=ec;x.beginPath();x.arc(X,0,3.4+big*1.6,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(X-1,-1,1.3,0,7);x.fill()}
   /* 룬: 강화할수록 글자가 늘어난다 */
   if(F>=3){const n=Math.min(7,w.lv-5),r0=k>2&&k<6?-20:b0+6,r1=k>2&&k<6?l-34:l-16;x.lineWidth=1.5;for(let i=0;i<n;i++){const X=r0+(r1-r0)*(i+.5)/n;x.globalAlpha=.6+.4*Math.sin(time*5-i*.9);x.strokeStyle=F===4||F===8?'#c8501e':'#fff';x.beginPath();x.moveTo(X-2,-3);x.lineTo(X-2,3);x.moveTo(X-2,(i%3)-2);x.lineTo(X+2,(i%2)*3-2);if(i%2)x.lineTo(X-2,2);x.stroke()}x.globalAlpha=1}
+  }
   /* 속성 효과 */
+  if(pic){if(F>=2)wElem(x,w,F,b0,sp,ec,time,tr);x.restore();return}
   if(F>=2)lite(x,()=>{const n=2+F;if(w.e===0)for(let i=0;i<n;i++){const u=(time*1.7+i*.37)%1,X=b0+sp*((i*.618)%1),s=i%2?1:-1,H=(8+F*2.6)*(1-u*.4);x.globalAlpha=(1-u)*.9;x.fillStyle=i%3?'#ff7a2a':'#ffd28a';x.beginPath();x.moveTo(X+5,s*4);x.quadraticCurveTo(X-2-u*10,s*H*.7,X-10-u*16,s*(H+u*9));x.quadraticCurveTo(X-9,s*H*.3,X-6,s*4);x.fill()}
     else if(w.e===1)for(let i=0;i<1+(F>>1);i++){x.strokeStyle=i%2?'#fff':'#ffe34d';x.lineWidth=i%2?1.4:2.4;x.globalAlpha=R(.35,1);x.beginPath();for(let j=0;j<=6;j++)x.lineTo(b0+sp*j/6,(i%2?1:-1)*R(3,8+F*2.2));x.stroke()}
     else for(let i=0;i<n;i++){const X=b0+sp*((i*.618+.1)%1),s=i%2?1:-1,H=8+F*2+3*Math.sin(time*2+i);x.globalAlpha=.8;x.fillStyle=i%3?'#8fefff':'#ffffff';x.beginPath();x.moveTo(X-3,s*4);x.lineTo(X+3+i%3,s*H);x.lineTo(X+4,s*4);x.fill()}});
@@ -559,8 +570,8 @@ function pop(dir,few){const f=B.f.shift(),y=B.y;shatter(f,y,dir,few);B.y+=FH;flo
   return 1}
 let nums=[],nmI=0;
 function strike(d,dir,big,lim){const e0=earn,n=strike0(d,dir,big,lim);if(br)return n;const hv=d>=atk()*2,i=nmI++;
-  nums.push({s:N(Math.max(1,Math.round(d))),x:90+R(-3,3),y:P.y+50+(i%4)*27,vx:R(6,20),t:0,l:hv?.85:.6,z:hv?38:25,col:hv?'#ff9a4a':'#fff'});
-  const g=earn-e0;if(g>=.5){const q=nums.findLast(q=>q.g&&q.t<.22);if(q){q.g+=g;q.s='+'+N(Math.round(q.g))}else nums.push({g,s:'+'+N(Math.round(g)),x:-92+R(-5,5),y:P.y+58+(i%4)*27,vx:R(-14,-4),t:0,l:.85,z:25,col:'#ffd45e'})}if(nums.length>22)nums.splice(0,nums.length-22);return n}
+  nums.push({s:N(Math.max(1,Math.round(d))),x:124+R(-3,3),y:P.y+50+(i%4)*27,vx:R(6,20),t:0,l:hv?.85:.6,z:hv?38:25,col:hv?'#ff9a4a':'#fff'});
+  const g=earn-e0;if(g>=.5){const q=nums.findLast(q=>q.g&&q.t<.22);if(q){q.g+=g;q.s='+'+N(Math.round(q.g))}else nums.push({g,s:'+'+N(Math.round(g)),x:-122+R(-5,5),y:P.y+58+(i%4)*27,vx:R(-14,-4),t:0,l:.85,z:25,col:'#ffd45e'})}if(nums.length>22)nums.splice(0,nums.length-22);return n}
 function numDraw(){c.lineJoin='round';for(const q of nums){const u=q.t/q.l,z=q.z*(1+.5*Math.max(0,1-q.t*10)),X=q.x+q.vx*q.t,Y=-q.y-46*q.t*(1.4-u);c.globalAlpha=C((1-u)*3,0,1);c.font=`${z}px "Black Han Sans",sans-serif`;c.textAlign='center';c.lineWidth=6;c.strokeStyle='#14202b';c.strokeText(q.s,X,Y);c.fillStyle=q.col;c.fillText(q.s,X,Y);if(q.g){const w=c.measureText(q.s).width/2+14;c.beginPath();c.arc(X-w,Y-z*.33,9,0,7);c.stroke();c.fill();c.fillStyle='#b9801c';c.fillRect(X-w-1.5,Y-z*.33-4.5,3,9)}}c.globalAlpha=1}
 function strike0(d,dir,big,lim=16){let n=0;while(B.f.length&&d>0&&lim-->0){const f=B.f[0];if(f.hp<=d){d-=f.hp;n+=pop(dir,n>2)}else{f.hp-=d;d=0}}
   if(n&&B.f.length<=3){while(B.f.length)n+=pop(dir,false);shatterCap(B.y);cleared()}
@@ -934,7 +945,7 @@ function bagUI(){const cell=(n,c,b='')=>`<div><b>${N(c)}</b><span>${n}</span>${b
   <div class="bagc" style="grid-template-columns:1fr 1fr">${cell('무기 파편',sv.shard,`<button class="sub" data-o="ex" ${sv.shard>=20?'':'disabled'}>20개로 상자 1개</button>`)}${cell('지금까지 연 상자',sv.bo)}</div>
   <p>보스 건물을 철거하면 50% 확률로 상자가 나와요.</p><p style="font-size:15px">상자 확률: 파괴 방지권 1%, 하락 방지권 1%, 강화 +1권 1%, 무기 파편 12%, 코인 85%</p><p style="font-size:15px">방지권은 강화 탭에서 켜 두면 필요할 때만 한 장씩 쓰여요.</p>`}
 $('t-bag').onclick=e=>{const o=e.target.closest('[data-o]')?.dataset.o;if(!o||fa)return;if(o==='up'){if(sv.up<1||sv.w.lv>=MAX)return;sv.up--;sv.w.lv++;sv.w.luck=0;save();snd.win();boxArt(2);$('bres').className='rare';$('bres').textContent=`+${sv.w.lv} ${wname(sv.w)}!`;forgeUI()}else if(o==='ex'){if(sv.shard<20)return;sv.shard-=20;sv.box++;save();snd.keep();bagUI()}else openBox(+o)};
-function openForge(){loadArt();boxArt(0);$('bres').className='';$('bres').textContent=sv.box?'열지 않은 상자가 있어요.':'';audio();back=mode==='title'?'title':mode==='over'?'over':'pause';mode='forge';tab='up';msg='';sure='';show('forge');talk(sv.w.lv<MAX&&sv.coin<cost(sv.w.lv)?'poor':'hi');forgeUI()}
+function openForge(){loadArt();for(let i=0;i<7;i++)wImg(i);boxArt(0);$('bres').className='';$('bres').textContent=sv.box?'열지 않은 상자가 있어요.':'';audio();back=mode==='title'?'title':mode==='over'?'over':'pause';mode='forge';tab='up';msg='';sure='';show('forge');talk(sv.w.lv<MAX&&sv.coin<cost(sv.w.lv)?'poor':'hi');forgeUI()}
 function closeForge(){if(fa)return;mode=back;save();titleUI();hud();show(back==='pause'?'paused':back)}
 function enhance(){const w=sv.w,l=w.lv;if(fa||l>=MAX||sv.coin<cost(l))return;audio();sv.coin-=cost(l);const[s,h,f0]=chance(),q=R(100);let r=q<s?'win':q<s+h?'keep':q<s+h+f0?'drop':'lose',nw={...w},m='';
   if(r==='lose'&&$('ut').checked&&sv.tick>0){sv.tick--;r='save'}if(r==='drop'&&$('ud').checked&&sv.dg>0){sv.dg--;r='hold'}
