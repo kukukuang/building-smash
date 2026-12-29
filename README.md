@@ -3,7 +3,9 @@
 하늘에서 떨어지는 빌딩을 스틱맨이 베어 부수는 웹 게임. 설치할 패키지가 없는 순수 HTML과 JavaScript입니다.
 
 - 무기 7종, +20 강화, 9단계 변신
-- 패러디 건물 80곳을 중간, 엘리트, 보스 등급으로 수집
+- 패러디 건물 100곳을 중간, 엘리트, 보스 등급으로 수집
+- 보스 상자와 가방, 파괴 방지권, 하락 방지권, 강화 +1권
+- 온라인 랭킹 (Supabase)
 - 오늘의 도전, 라이벌 대결, 결과 카드 공유, 기록 백업 코드
 - 광고 ID를 넣으면 켜지는 애드센스 연결부
 
@@ -15,6 +17,7 @@
 | `play/index.html` | 게임 전체. 파일 하나로 동작 |
 | `ads.js` | 광고 연결부. ID가 없으면 꺼짐 |
 | `privacy.html` | 개인정보 안내 |
+| `ranking/supabase.sql` | 온라인 랭킹 표와 함수 |
 | `build.sh` | 주소와 광고 ID를 채워 `dist/`를 만드는 스크립트 |
 | `.github/workflows/pages.yml` | GitHub Pages 자동 배포 |
 
@@ -48,6 +51,21 @@ GitHub는 Settings > Secrets and variables > Actions > **Variables**에, 다른 
 | `ADSENSE_CLIENT` | `ca-pub-1234567890123456` | 넣으면 광고가 켜지고 `ads.txt`가 생김 |
 | `ADSENSE_SLOT` | `1234567890` | 소개 페이지의 본문 광고 |
 | `CONTACT_EMAIL` | `me@example.com` | 개인정보 안내의 문의처 |
+| `SUPABASE_URL` | `https://abcd.supabase.co` | 온라인 랭킹 서버 |
+| `SUPABASE_KEY` | `sb_publishable_...` | 공개 키. 비밀 키를 넣으면 빌드가 멈춤 |
+
+## 온라인 랭킹 켜기
+
+1. supabase.com에서 무료 프로젝트를 만듭니다. 지역은 서울이 가장 빠릅니다.
+2. SQL Editor에 `ranking/supabase.sql` 전체를 붙여넣고 실행합니다.
+3. 프로젝트의 Connect 창에서 Project URL과 Publishable key를 찾아 위 설정값 `SUPABASE_URL`, `SUPABASE_KEY`에 넣습니다.
+4. Actions 탭에서 배포를 다시 실행합니다.
+
+알아둘 점:
+
+- 공개 키는 브라우저에 드러나도 되는 키입니다. 표는 막혀 있고 등록, 조회, 내 기록 삭제 함수만 부를 수 있습니다.
+- 게임에서 나올 수 없는 점수는 서버가 거절합니다. 그래도 점수를 브라우저에서 계산하므로 그럴듯하게 꾸민 점수까지 완전히 막지는 못합니다. 이상한 기록은 Table Editor의 `bs_scores`에서 지우세요.
+- 무료 프로젝트는 7일 동안 접속이 거의 없으면 멈춥니다. 대시보드에서 다시 켤 수 있습니다.
 
 ## 광고를 붙일 때
 
