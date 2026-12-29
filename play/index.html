@@ -975,8 +975,8 @@ function artForge(dt,x,w,h,d){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.glob
   if(t){const z=W1*(.24+t*.05)+Math.sin(time*4)*6;x.globalAlpha=.38;x.drawImage(ge[k.e],ax-z/2,ay-z/2-6,z,z)}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   /* 모루 위의 무기. 손잡이가 장갑 쪽을 향한다 */
-  {const fz=1+k.lv*.016,q0=WP[k.k].len,bk=k.k>2&&k.k<6?44:16,th=[14,16,14,36,34,20,18][k.k]*(.5+FF/16),sc=Math.min(1.7,W1*.42/((q0+bk+th*.6)*fz),H1*.21/(56*fz))*(1+Math.max(0,ev-1.5)*.6),X=PX(.755),Y=ay-Math.min(6,th*.26)*sc;
-    x.fillStyle='#0009';x.beginPath();x.ellipse(PX(.62),PY(.634),W1*.115,3.5,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(.015);x.scale(-sc,sc);x.translate(bk*fz,0);weapon(x,k,time);x.restore()}
+  {const fz=1+k.lv*.016,q0=WP[k.k].len,bk=k.k>2&&k.k<6?44:16,th=[14,16,14,36,34,20,18][k.k]*(.5+FF/16),hU=(WX[k.k][1]-WX[k.k][0])/WM[k.k][0]*WM[k.k][1]*(.5+.5*FF/8),sc=Math.min(W1*.6/((q0+bk)*fz),H1*.47/(hU*fz))*(1+Math.max(0,ev-1.5)*.35),X=PX(.8),Y=ay-Math.min(7,th*.22)*sc;
+    x.fillStyle='#0009';x.beginPath();x.ellipse(PX(.62),PY(.634),W1*.13,4,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(.015);x.scale(-sc,sc);x.translate(bk*fz,0);weapon(x,k,time);x.restore()}
   if(aQ==='hit'){/* 망치는 무기보다 앞에 */x.save();x.beginPath();x.moveTo(PX(.49),PY(.46));x.lineTo(PX(.572),PY(.455));x.lineTo(PX(.572),PY(.598));x.lineTo(PX(.503),PY(.6));x.lineTo(PX(.497),PY(.55));x.lineTo(PX(.44),PY(.545));x.lineTo(PX(.44),PY(.49));x.lineTo(PX(.49),PY(.5));x.clip();put('hit',1);x.restore();x.globalAlpha=1}
   if(fa){const u=C(fa.t/fa.T,0,1);x.globalCompositeOperation='lighter';x.save();x.translate(ax,ay);x.scale(1,.24);gl(0,0,W1*.27,.25+.6*u,'#ff9a3a');x.restore();if(j>.05)gl(PX(.535),PY(.61),W1*.2*(.5+j*.5),j*.95,'#fff0b0');x.globalAlpha=1;x.globalCompositeOperation='source-over'}
   x.save();x.translate(PX(.535),PY(.61));x.globalCompositeOperation='lighter';x.lineCap='round';for(const q of fp){q.t+=dt;q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;x.globalAlpha=Math.max(0,1-q.t/q.l);x.strokeStyle=q.c;x.lineWidth=2.6;x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.x-q.vx*.03,q.y-q.vy*.03);x.stroke()}fp=fp.filter(q=>q.t<q.l);x.restore();
