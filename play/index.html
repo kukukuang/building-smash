@@ -475,7 +475,10 @@ function star(x,X,Y,r,c,a=0){x.fillStyle=c;x.beginPath();for(let i=0;i<8;i++){co
 /* 무기 그림. 무기 하나가 한 장(3x3칸, 단계 순서)이고 처음 쓸 때 받는다. 못 받으면 코드로 그린다 */
 const WM={0: [600, 428, 213], 1: [600, 368, 197], 2: [600, 436, 218], 3: [600, 352, 174], 4: [600, 412, 205], 5: [600, 314, 166], 6: [600, 345, 193]},WX=[[-16,96],[-16,92],[-15,60],[-42,106],[-20,100],[-48,122],[-17,116]],WI=[];
 function wImg(k){if(!WI[k]){const i=WI[k]=new Image();i.onload=()=>{if(typeof forgeUI==='function'&&mode==='forge'&&tab==='shop')forgeUI()};i.src='weapons/'+k+'.webp'}return WI[k].complete&&WI[k].naturalWidth?WI[k]:null}
-function wSpr(x,k,F){const i=wImg(k);if(!i)return false;const[cw,ch,ax]=WM[k],[a,b]=WX[k],s=(b-a)/cw;x.imageSmoothingQuality='high';x.drawImage(i,(F%3)*cw,(F/3|0)*ch,cw,ch,a,-ax*s,cw*s,ch*s);return true}
+/* 맞추기 값: [크기, 좌우, 위아래, 각도]. 키 '0'은 무기 전체, '0-3'은 그 무기의 네 번째 모습. all은 모든 화면, forge는 대장간, card는 자랑 카드. 맞추기 화면에서 만든 값을 여기에 넣는다 */
+const FIT={"all":{},"forge":{},"card":{}};let fitS=null;
+function fitX(x,t,k,F){for(const q of[FIT[t][k],FIT[t][k+'-'+F]])if(q){x.translate(q[1],q[2]);x.rotate(q[3]*Math.PI/180);x.scale(q[0],q[0])}}
+function wSpr(x,k,F){const i=wImg(k);if(!i)return false;const[cw,ch,ax]=WM[k],[a,b]=WX[k],s=(b-a)/cw;x.save();if(fitS)fitX(x,fitS,k,F);fitX(x,'all',k,F);x.imageSmoothingQuality='high';x.drawImage(i,(F%3)*cw,(F/3|0)*ch,cw,ch,a,-ax*s,cw*s,ch*s);x.restore();return true}
 /* 그림 무기의 속성 효과: 불티, 서리, 번개 */
 function wElem(x,w,F,b0,sp,ec,time,tr){lite(x,()=>{const n=4+F,im=ge[w.e];if(w.e!==1)for(let i=0;i<n;i++){const u=(time*(w.e?.55:1.15)+i*.37)%1,X=b0+sp*((i*.618)%1)-(w.e?0:u*14),sg=i%2?1:-1,Y=sg*(5+F*1.1+u*(w.e?8:20+F)),z=(w.e?9:13)*(1-u*.5)+F*.6;x.globalAlpha=Math.sin(Math.PI*u)*.95;x.drawImage(im,X-z/2,Y-z/2,z,z);x.fillStyle='#fff';x.beginPath();x.arc(X,Y,1.1+(1-u),0,7);x.fill()}
   else for(let i=0;i<1+(F>>1);i++){x.strokeStyle=i%2?'#fff':'#ffe34d';x.lineWidth=i%2?1.1:2;x.globalAlpha=R(.25,.95);const o=R(0,.35),p=R(.6,1);x.beginPath();for(let j=0;j<=6;j++)x.lineTo(b0+sp*L(o,p,j/6),(i%2?1:-1)*R(3,9+F*2));x.stroke()}
@@ -976,7 +979,7 @@ function artForge(dt,x,w,h,d){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.glob
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   /* 모루 위의 무기. 손잡이가 장갑 쪽을 향한다 */
   {const fz=1+k.lv*.016,q0=WP[k.k].len,bk=k.k>2&&k.k<6?44:16,th=[14,16,14,36,34,20,18][k.k]*(.5+FF/16),hU=(WX[k.k][1]-WX[k.k][0])/WM[k.k][0]*WM[k.k][1]*(.5+.5*FF/8),sc=Math.min(W1*.6/((q0+bk)*fz),H1*.47/(hU*fz))*(1+Math.max(0,ev-1.5)*.35),X=PX(.8),Y=ay-Math.min(7,th*.22)*sc;
-    x.fillStyle='#0009';x.beginPath();x.ellipse(PX(.62),PY(.634),W1*.13,4,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(.015);x.scale(-sc,sc);x.translate(bk*fz,0);weapon(x,k,time);x.restore()}
+    x.fillStyle='#0009';x.beginPath();x.ellipse(PX(.62),PY(.634),W1*.13,4,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(.015);x.scale(-sc,sc);x.translate(bk*fz,0);fitS='forge';weapon(x,k,time);fitS=null;x.restore()}
   if(aQ==='hit'){/* 망치는 무기보다 앞에 */x.save();x.beginPath();x.moveTo(PX(.49),PY(.46));x.lineTo(PX(.572),PY(.455));x.lineTo(PX(.572),PY(.598));x.lineTo(PX(.503),PY(.6));x.lineTo(PX(.497),PY(.55));x.lineTo(PX(.44),PY(.545));x.lineTo(PX(.44),PY(.49));x.lineTo(PX(.49),PY(.5));x.clip();put('hit',1);x.restore();x.globalAlpha=1}
   if(fa){const u=C(fa.t/fa.T,0,1);x.globalCompositeOperation='lighter';x.save();x.translate(ax,ay);x.scale(1,.24);gl(0,0,W1*.27,.25+.6*u,'#ff9a3a');x.restore();if(j>.05)gl(PX(.535),PY(.61),W1*.2*(.5+j*.5),j*.95,'#fff0b0');x.globalAlpha=1;x.globalCompositeOperation='source-over'}
   x.save();x.translate(PX(.535),PY(.61));x.globalCompositeOperation='lighter';x.lineCap='round';for(const q of fp){q.t+=dt;q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;x.globalAlpha=Math.max(0,1-q.t/q.l);x.strokeStyle=q.c;x.lineWidth=2.6;x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.x-q.vx*.03,q.y-q.vy*.03);x.stroke()}fp=fp.filter(q=>q.t<q.l);x.restore();
@@ -1050,7 +1053,7 @@ const noFail=l=>PS.slice(0,l).reduce((a,p)=>a*p/100,1)*100,big=n=>n>=1e12?Math.r
 function wArt(x,w,X,Y,sz,rot=-.72){const q=WP[w.k].len,po=w.k>2&&w.k<6,z=1+w.lv*.016,k=sz/((q+(po?44:16))*z),c=w.lv>=5?EL[w.e].c:RK[form(w.lv)][1];x.save();x.translate(X,Y);
   const g=x.createRadialGradient(0,0,sz*.04,0,0,sz*.56);g.addColorStop(0,c+'aa');g.addColorStop(.5,c+'33');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(-sz*.6,-sz*.6,sz*1.2,sz*1.2);
   x.globalCompositeOperation='lighter';const n=8+form(w.lv)*2;for(let i=0;i<n;i++){x.save();x.rotate(i/n*6.283+.2);const r=sz*(.4+.1*(i%2)),h=x.createLinearGradient(0,0,r,0);h.addColorStop(0,c+'55');h.addColorStop(1,c+'00');x.fillStyle=h;x.beginPath();x.moveTo(0,0);x.lineTo(r,-r*.07);x.lineTo(r,r*.07);x.fill();x.restore()}x.globalCompositeOperation='source-over';
-  x.rotate(rot);x.scale(k,k);x.translate(-(q-(po?40:14))/2*z,0);x.shadowColor='#000a';x.shadowBlur=18;x.shadowOffsetY=10;weapon(x,w,1);x.restore()}
+  x.rotate(rot);x.scale(k,k);x.translate(-(q-(po?40:14))/2*z,0);x.shadowColor='#000a';x.shadowBlur=18;x.shadowOffsetY=10;fitS='card';weapon(x,w,1);fitS=null;x.restore()}
 const fitT=(x,t,X,Y,z,mw,f='"Black Han Sans",sans-serif')=>{do x.font=`${z}px ${f}`;while(x.measureText(t).width>mw&&--z>14);x.fillText(t,X,Y)};
 function weaponImg(w,nick){const e=document.createElement('canvas');e.width=1080;e.height=1350;const x=e.getContext('2d'),[rn,rc]=RK[form(w.lv)],aw=w.lv>=5,ec=aw?EL[w.e].c:rc,T='600 30px "IBM Plex Sans KR",sans-serif';
   let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#101a24');g.addColorStop(.55,'#22303d');g.addColorStop(1,'#0d141b');x.fillStyle=g;x.fillRect(0,0,1080,1350);
