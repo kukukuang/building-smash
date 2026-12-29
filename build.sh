@@ -27,7 +27,7 @@ if [[ "$RKEY" == ey* ]]; then
 fi
 
 rm -rf dist; mkdir -p dist
-cp -r index.html privacy.html ads.js manifest.webmanifest robots.txt .nojekyll assets play dist/
+cp -r index.html privacy.html ads.js manifest.webmanifest robots.txt .nojekyll assets play w dist/
 
 for f in dist/index.html dist/privacy.html dist/play/index.html dist/ads.js; do
   sed -i.bak \
@@ -39,6 +39,9 @@ for f in dist/index.html dist/privacy.html dist/play/index.html dist/ads.js; do
     -e "s|__CONTACT__|${MAIL:-게임을 소개한 글의 댓글}|g" "$f"
   rm "$f.bak"
 done
+
+# 무기 자랑 링크 페이지
+sed -i.bak -e "s|__SITE_URL__|$SITE_URL|g" dist/w/*.html; rm dist/w/*.bak
 
 if [[ -n "$CLIENT" ]]; then
   echo "google.com, ${CLIENT#ca-}, DIRECT, f08c47fec0942fa0" > dist/ads.txt

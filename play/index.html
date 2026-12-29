@@ -73,6 +73,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .go{background:var(--hot);color:#2a0a02;font:400 24px "Black Han Sans","IBM Plex Sans KR",sans-serif;padding:0 40px;min-height:58px;border-radius:16px;box-shadow:0 5px 0 #8f2410}
 .go:disabled{background:#5b4a45;color:#cbbcb4;box-shadow:0 5px 0 #2c2422;cursor:default}
 .sub{background:#22333f;min-height:48px;padding:0 18px;border-radius:14px;font-weight:600;box-shadow:inset 0 0 0 1.5px #fff3}
+#cnb{margin:0 0 14px}#cnb input{width:100%;min-width:0}
 .sub.hi{background:#ffd28a;color:#2a1708;box-shadow:none}
 .sub:disabled{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
@@ -97,14 +98,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <section id="rank" class="ov pan" hidden><h2>랭킹</h2><div id="rt" role="tablist"><button role="tab" data-r="all">전체</button><button role="tab" data-r="day">오늘의 도전</button><button role="tab" data-r="me">내 기록</button></div>
   <form id="rf" class="box" hidden><b id="rs0"></b><label for="rn">닉네임 (한글, 영문, 숫자 2~10자)</label><div class="rr"><input id="rn" maxlength="10" autocomplete="off" enterkeyhint="done"><button class="go" id="rg">등록</button></div><p class="fine">닉네임과 점수는 모두에게 공개돼요. 본명이나 연락처는 쓰지 마세요.</p></form>
   <p id="rm" aria-live="polite"></p><ol id="rl"></ol><button class="go" id="rx">닫기</button><button class="sub" id="rd" hidden>내 랭킹 기록 삭제</button></section>
-<section id="card" class="ov pan" hidden><h2>결과 카드</h2><img id="ci" alt="이번 판 결과 카드"><p id="cm" aria-live="polite"></p><button class="go" id="cs">공유하기</button><div class="row"><a class="sub" id="cd" download="building-result.png">이미지 저장</a><button class="sub" id="cx">닫기</button></div></section>
+<section id="card" class="ov pan" hidden><h2 id="ct">결과 카드</h2><div id="cnb" class="box" hidden><label for="cn">카드에 넣을 이름 (비워도 돼요)</label><input id="cn" maxlength="10" autocomplete="off" enterkeyhint="done"></div><img id="ci" alt="이번 판 결과 카드"><p id="cm" aria-live="polite"></p><button class="go" id="cs">공유하기</button><div class="row"><button class="sub" id="cl" hidden>링크 복사</button><button class="sub" id="ck" hidden>이미지로 공유</button><a class="sub" id="cd" download="building-result.png">이미지 저장</a><button class="sub" id="cx">닫기</button></div></section>
 <section id="set" class="ov pan" hidden><h2>설정</h2>
   <div class="box"><b>기록 옮기기</b><p>이 기록은 지금 쓰는 브라우저에만 있어요. 백업 코드를 보관해 두면 다른 기기에서 이어 할 수 있어요.</p><textarea id="bk" rows="3" aria-label="백업 코드" placeholder="여기에 백업 코드를 붙여넣으세요"></textarea><div class="row"><button class="sub" id="bo">내 코드 복사</button><button class="sub" id="bi">코드로 불러오기</button></div></div>
   <div class="row"><button class="sub" id="tr2">연습 다시 하기</button><button class="sub" id="rs">기록 지우기</button></div><p id="sm" aria-live="polite"></p><p class="fine"><a href="../" style="color:inherit">게임 소개</a>, <a href="../privacy.html" style="color:inherit">개인정보 안내</a></p><button class="go" id="sx">닫기</button></section>
 <style>
 #rt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,440px)}#rt button{min-height:44px;border-radius:12px;background:#22333f;font-weight:600;font-size:15px}#rt [aria-selected=true]{background:var(--sun);color:#2a1a06}
 #rl{list-style:none;margin:0;padding:0;width:min(100%,440px);text-align:left}#rl li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:9px 10px;border-bottom:1px solid #fff2}#rl li.me{background:#ffd28a26;border-radius:10px}#rl b{font:400 20px "Black Han Sans",sans-serif}#rl i{font:400 22px "Black Han Sans",sans-serif;color:var(--sun)}#rl small{grid-column:2/-1;font-size:13.5px;opacity:.85}#rl .sep{display:block;text-align:center;border:0;padding:2px}
-.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.rr input{font:inherit;font-size:18px;min-height:52px;border-radius:12px;border:1.5px solid #fff5;background:#0b141d;color:inherit;padding:0 14px;user-select:text;-webkit-user-select:text}.rr .go{min-height:52px;padding:0 22px;font-size:20px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.rr input,#cnb input{font:inherit;font-size:18px;min-height:52px;border-radius:12px;border:1.5px solid #fff5;background:#0b141d;color:inherit;padding:0 14px;user-select:text;-webkit-user-select:text}.rr .go{min-height:52px;padding:0 22px;font-size:20px}
 .fine{font-size:13px;opacity:.85;margin:14px 0 0!important}
 .pan{background:#14202bf5;justify-content:safe center;overflow-y:auto;touch-action:pan-y;gap:12px}.pan p{margin:0}
 .pan img{max-width:min(82vw,340px);max-height:52vh;border-radius:14px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
@@ -151,12 +152,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <p id="tr"></p><div id="evo"></div><p id="nx"></p><div id="bw"><div id="bar"></div><i id="nd" hidden></i></div><div id="pl"></div>
     <button class="go" id="en"></button>
     <div class="opts"><label><input type="checkbox" id="ut"><span id="utl"></span></label><label><input type="checkbox" id="ud"><span id="udl"></span></label><label><input type="checkbox" id="fast"><span>빠른 강화</span></label></div>
-    <div class="row"><button class="sub" id="sell"></button></div>
+    <div class="row"><button class="sub hi" id="wpb">내 무기 자랑하기</button><button class="sub" id="sell"></button></div>
   </div>
   <div id="t-shop" hidden></div><div id="t-bag" hidden><canvas id="bcv" width="300" height="240" aria-hidden="true"></canvas><p id="bres" aria-live="polite"></p><div id="bin"></div></div><div id="t-dex" hidden></div>
 </div></section>
 
-<script>self.RANK_API={url:"__SUPABASE_URL__",key:"__SUPABASE_KEY__"}</script>
+<script>self.RANK_API={url:"__SUPABASE_URL__",key:"__SUPABASE_KEY__"};self.WSHARE=/^https?:/.test(location.href)?new URL("../w/",location.href).href:""</script>
 <script src="../ads.js" data-page="game"></script>
 <script>
 {
@@ -878,9 +879,40 @@ function cardImg(q){const e=document.createElement('canvas');e.width=1080;e.heig
   const b=[...new Set(q.got)].sort((a,b)=>D[b].g-D[a].g).slice(0,4);if(b.length)b.forEach((i,j)=>{const X=540+(j-(b.length-1)/2)*250;fit(x,i,X,1010,225,540);x.fillStyle=GR[D[i].g].k;x.font='28px '+F;x.fillText(GR[D[i].g].n,X,1060);let z=34;x.fillStyle='#fff6e6';do x.font=z+'px '+F;while(x.measureText(D[i].n).width>236&&--z>14);x.fillText(D[i].n,X,1140)});else{x.save();x.translate(540-WP[q.w.k].len*2.6,860);x.rotate(-.35);x.scale(5.4,5.4);weapon(x,q.w,1);x.restore()}
   x.fillStyle='#ffd28a';x.font='44px '+F;x.fillText(`+${q.w.lv} ${wname(q.w)}`,540,1225);x.fillStyle='#fff6e6';x.font='32px '+F;x.fillText('너는 몇 층까지 부술 수 있어?',540,1290);return e}
 let blob=null;const PAGE=/^https?:/.test(location.href)&&!/claude/.test(location.hostname)?location.href.split(/[?#]/)[0]:'';
-$('share').onclick=()=>{if(!last_)return;const e=cardImg(last_);$('ci').src=$('cd').href=e.toDataURL('image/png');$('cd').hidden=/claude/.test(location.hostname);$('cm').textContent=$('cd').hidden?'이미지를 길게 눌러 저장할 수 있어요.':'';e.toBlob(b=>blob=b);show('card')};
-$('cx').onclick=()=>show('over');
-$('cs').onclick=async()=>{const text=`빌딩 낙하 주의에서 ${N(last_.score)}점!`,d={title:'빌딩 낙하 주의',text};if(PAGE)d.url=PAGE;try{const f=blob&&new File([blob],'building-result.png',{type:'image/png'});if(f&&navigator.canShare?.({...d,files:[f]}))await navigator.share({...d,files:[f]});else if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(text+(PAGE?' '+PAGE:''));$('cm').textContent='문구를 복사했어요. 이미지는 저장해서 함께 올려 보세요.'}}catch(e){if(e?.name!=='AbortError')$('cm').textContent='이 화면에서는 공유 창을 열 수 없어요. 이미지를 길게 눌러 저장해 주세요.'}};
+$('share').onclick=()=>{if(!last_)return;cmode='run';$('ct').textContent='결과 카드';$('ci').alt='이번 판 결과 카드';$('cs').textContent='공유하기';for(const i of['cnb','cl','ck'])$(i).hidden=true;const e=cardImg(last_);$('ci').src=$('cd').href=e.toDataURL('image/png');$('cd').hidden=/claude/.test(location.hostname);$('cm').textContent=$('cd').hidden?'이미지를 길게 눌러 저장할 수 있어요.':'';e.toBlob(b=>blob=b);show('card')};
+$('cx').onclick=()=>{if(cmode==='wp'){show('forge');forgeUI()}else show('over')};
+$('cs').onclick=async()=>{if(cmode==='wp')return shareW();const text=`빌딩 낙하 주의에서 ${N(last_.score)}점!`,d={title:'빌딩 낙하 주의',text};if(PAGE)d.url=PAGE;try{const f=blob&&new File([blob],'building-result.png',{type:'image/png'});if(f&&navigator.canShare?.({...d,files:[f]}))await navigator.share({...d,files:[f]});else if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(text+(PAGE?' '+PAGE:''));$('cm').textContent='문구를 복사했어요. 이미지는 저장해서 함께 올려 보세요.'}}catch(e){if(e?.name!=='AbortError')$('cm').textContent='이 화면에서는 공유 창을 열 수 없어요. 이미지를 길게 눌러 저장해 주세요.'}};
+/* 무기 프로필: 자랑용 그림과 링크. 링크 페이지(w/종류-속성-단계.html)는 배포본에만 있다 */
+const RK=[['견습','#c9a27e'],['일반','#b9cbd6'],['고급','#8fd3a0'],['희귀','#7fc4ff'],['정예','#c9a0ff'],['영웅','#ff9bd0'],['전설','#ffcf4d'],['신화','#ff8a5a'],['태초','#fff0a8']];
+const noFail=l=>PS.slice(0,l).reduce((a,p)=>a*p/100,1)*100,pct=v=>v>=10?Math.round(v)+'%':v>=1?v.toFixed(1)+'%':v>=.001?+v.toPrecision(2)+'%':'0.001% 미만';
+function wArt(x,w,X,Y,sz,rot=-.72){const q=WP[w.k].len,po=w.k>2&&w.k<6,z=1+w.lv*.016,k=sz/((q+(po?44:16))*z),c=w.lv>=5?EL[w.e].c:RK[form(w.lv)][1];x.save();x.translate(X,Y);
+  const g=x.createRadialGradient(0,0,sz*.04,0,0,sz*.56);g.addColorStop(0,c+'aa');g.addColorStop(.5,c+'33');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(-sz*.6,-sz*.6,sz*1.2,sz*1.2);
+  x.globalCompositeOperation='lighter';const n=8+form(w.lv)*2;for(let i=0;i<n;i++){x.save();x.rotate(i/n*6.283+.2);const r=sz*(.4+.1*(i%2)),h=x.createLinearGradient(0,0,r,0);h.addColorStop(0,c+'55');h.addColorStop(1,c+'00');x.fillStyle=h;x.beginPath();x.moveTo(0,0);x.lineTo(r,-r*.07);x.lineTo(r,r*.07);x.fill();x.restore()}x.globalCompositeOperation='source-over';
+  x.rotate(rot);x.scale(k,k);x.translate(-(q-(po?40:14))/2*z,0);x.shadowColor='#000a';x.shadowBlur=18;x.shadowOffsetY=10;weapon(x,w,1);x.restore()}
+const fitT=(x,t,X,Y,z,mw,f='"Black Han Sans",sans-serif')=>{do x.font=`${z}px ${f}`;while(x.measureText(t).width>mw&&--z>14);x.fillText(t,X,Y)};
+function weaponImg(w,nick){const e=document.createElement('canvas');e.width=1080;e.height=1350;const x=e.getContext('2d'),[rn,rc]=RK[form(w.lv)],aw=w.lv>=5,ec=aw?EL[w.e].c:rc,T='600 30px "IBM Plex Sans KR",sans-serif';
+  let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#101a24');g.addColorStop(.55,'#22303d');g.addColorStop(1,'#0d141b');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle='#0a1016';for(let i=0,X=0;X<1080;i++){const b=70+(i*53%60),h=120+(i*97%230);x.fillRect(X,860-h,b,h+60);X+=b+5}
+  wArt(x,w,540,500,760);x.fillStyle='#0d141b';x.fillRect(0,850,1080,500);x.strokeStyle=rc;x.lineWidth=10;x.beginPath();x.roundRect(30,30,1020,1290,36);x.stroke();
+  x.textAlign='left';x.fillStyle=rc;x.font='46px "Black Han Sans",sans-serif';x.fillText(rn+' 등급',78,122);x.textAlign='right';x.fillStyle='#fff6e6';x.font='34px "Black Han Sans",sans-serif';x.fillText('빌딩 낙하 주의',1002,118);
+  x.textAlign='center';x.fillStyle='#fff6e6';fitT(x,`+${w.lv} ${wname(w)}`,540,940,96,940);x.fillStyle=ec;fitT(x,[nick&&nick+'의 무기',aw&&EL[w.e].n+' 속성','필살기 '+WP[w.k].u.n].filter(Boolean).join(', '),540,996,36,940);
+  [['공격력',N(atk())],['초당 공격',(1/spd()).toFixed(1)+'회'],['사거리',N(140*rng())],['치명타',crit().toFixed(1)+'%']].forEach(([a,b],i)=>{const X=78+i*234;x.fillStyle='#22333f';x.beginPath();x.roundRect(X,1030,222,112,18);x.fill();x.fillStyle='#c4d0d6';x.font=T;x.fillText(a,X+111,1070);x.fillStyle='#fff';fitT(x,b,X+111,1120,44,200)});
+  const lands=Object.keys(sv.land).length;x.fillStyle='#ffd28a';fitT(x,w.lv<6?'이제 막 키우기 시작한 무기예요':`한 번도 실패 없이 +${w.lv}까지 갈 확률 ${pct(noFail(w.lv))}`,540,1204,42,940);
+  x.fillStyle='#fff6e6';x.font=T;x.fillText([lands&&`건물 도감 ${lands}곳`,best&&`최고 점수 ${N(best)}점`].filter(Boolean).join(', ')||'첫 철거를 준비하는 중',540,1250);x.font='34px "Black Han Sans",sans-serif';x.fillText('너는 몇 강까지 갈 수 있어?',540,1298);return e}
+let cmode='run',wlink='';
+const cimg=e=>{$('ci').src=$('cd').href=e.toDataURL('image/png');blob=null;e.toBlob(b=>blob=b)},inApp=/claude/.test(location.hostname)||/KAKAOTALK|; wv\)|NAVER|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+/* 한글 글꼴은 쓰는 글자만 나눠 받으므로, 카드에 쓸 글자를 먼저 받아 둔다 */
+let rdn=0;async function redraw(n){const my=++rdn,w=sv.w,t=[n,wname(w),RK.map(q=>q[0]).join(''),EL[w.e].n,WP[w.k].u.n,'의 무기 속성 필살기 등급 빌딩 낙하 주의 한 번도 실패 없이 까지 갈 확률 미만 이제 막 키우기 시작한 무기예요 너는 몇 강까지 갈 수 있어? 0123456789+.,%회'].join('');
+  try{await Promise.race([Promise.all([document.fonts.load('40px "Black Han Sans"',t),document.fonts.load('600 30px "IBM Plex Sans KR"','공격력초당 공격사거리치명타건물 도감 곳, 최고 점수 첫 철거를 준비하는 중0123456789')]),new Promise(q=>setTimeout(q,4000))])}catch{}if(my===rdn&&cmode==='wp')cimg(weaponImg(w,n))}
+async function openProfile(){cmode='wp';const w=sv.w;wlink=self.WSHARE?`${self.WSHARE}${w.k}-${w.lv>=5?w.e:0}-${w.lv}.html`:'';$('ct').textContent='무기 프로필';$('ci').alt=`+${w.lv} ${wname(w)} 무기 프로필 카드`;$('cnb').hidden=false;$('cn').value=sv.nick;$('cl').hidden=!wlink;$('cs').textContent=wlink?'카톡에 자랑하기':'이미지 공유하기';$('ck').hidden=!wlink||!navigator.canShare;$('cd').hidden=inApp;$('cm').textContent=inApp?'이미지는 길게 눌러 저장할 수 있어요.':'';cimg(weaponImg(w,sv.nick));show('card');$('card').scrollTop=0;redraw(sv.nick)}
+$('wpb').onclick=()=>{if(!fa)openProfile()};
+$('cn').oninput=()=>{const n=$('cn').value.trim();if(n&&!nickOk(n)){$('cm').textContent='이름은 한글, 영문, 숫자로 2~10자까지 쓸 수 있어요.';return}$('cm').textContent='';sv.nick=n;save();redraw(n)};
+async function copyT(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,9999);let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
+const wtext=()=>`내 무기는 +${sv.w.lv} ${wname(sv.w)}! 너는 몇 강까지 갈 수 있어?`;
+async function copyLink(){const ok=await copyT(wtext()+'\n'+wlink);$('cm').textContent=ok?'링크를 복사했어요. 카톡 대화방에 붙여넣으면 무기 그림이 함께 떠요.':'복사하지 못했어요. 이 주소를 길게 눌러 복사해 주세요: '+wlink}
+async function shareImg(text){const f=blob&&new File([blob],'my-weapon.png',{type:'image/png'});if(!f||!navigator.canShare?.({files:[f]})){$('cm').textContent='이 화면에서는 이미지를 바로 보낼 수 없어요. 이미지를 길게 눌러 저장해 주세요.';return}try{await navigator.share({files:[f],text})}catch(e){if(e?.name!=='AbortError')$('cm').textContent='이미지를 보내지 못했어요. 이미지를 길게 눌러 저장해 주세요.'}}
+async function shareW(){if(!wlink)return shareImg(wtext());if(!navigator.share)return copyLink();try{await navigator.share({title:'빌딩 낙하 주의 무기 프로필',text:wtext(),url:wlink})}catch(e){if(e?.name!=='AbortError')await copyLink()}}
+$('cl').onclick=copyLink;$('ck').onclick=()=>shareImg(wtext());
 /* 온라인 랭킹: 배포할 때 Supabase 주소와 공개 키를 넣으면 켜진다 */
 const API=(()=>{const a=self.RANK_API||{};return/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(a.url)&&/^[\w.-]{20,}$/.test(a.key)?a:null})();
 const rpc=async(f,b)=>{const h={'content-type':'application/json',apikey:API.key};if(API.key.startsWith('ey'))h.authorization='Bearer '+API.key;const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const q=await fetch(`${API.url}/rest/v1/rpc/${f}`,{method:'POST',headers:h,body:JSON.stringify(b),signal:c.signal}),j=await q.json().catch(()=>null);if(!q.ok)throw Error(j?.message||'');return j}finally{clearTimeout(t)}};
