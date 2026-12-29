@@ -26,8 +26,8 @@ jobs:
           ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT }}
           ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://tlvlojbyhhlmvdtchttx.supabase.co' }}
+          SUPABASE_KEY: ${{ vars.SUPABASE_KEY || 'sb_publishable_PGp9S6niVkYKWiwwvsFuHQ_55ekqP2l' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
