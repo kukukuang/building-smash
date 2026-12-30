@@ -866,6 +866,9 @@ const fv=$('fv'),fc=fv.getContext('2d');let fa=null,fp=[],tab='up',msg='',sure='
 const chance=()=>{const l=sv.w.lv,d=PD[l],s=Math.min(100-d,PS[l]),f=Math.min(PF[l],100-d-s);return[s,100-s-d-f,f,d]};
 /* ---------- 대장장이 헤파이토흠 ---------- */
 const SAY={
+sweet:['나 오늘 7시에 끝나는데... 시간 있어?','이 근처에 국밥 잘하는 집 있는데, 같이 갈래?','무기 보러 온 거야, 나 보러 온 거야?','너 올 때만 불이 더 세지는 거 알아?','오늘은 문 일찍 닫을까? 너만 괜찮으면.','10강 넘긴 손님한테만 하는 말인데... 멋있다, 너.','손 좀 줘 봐. 굳은살 보려고. 진짜야.','자꾸 오면 나 오해한다? 해도 돼?','다른 대장간 가면 삐질 거야. 농담 아니다.','단골 할인은 없는데, 단골 미소는 있어.','머리 풀까, 묶을까? 그냥 물어보는 거야.','방금 심장 뛴 거, 화덕 때문이겠지?'],
+sweetHi:['어, 왔어? 기다린 건 아니고... 조금 기다렸어.','오늘 좀 늦었네. 문만 몇 번 쳐다봤나 몰라.','너 온다길래 머리띠 새로 했는데, 어때?','이번 주말에 뭐 해? 난 한가한데. 그냥 그렇다고.'],
+sweetWin:['성공했으니까 약속 지켜. 저녁은 네가 사는 거다?','우리 손발이 너무 잘 맞는데? 위험하네, 이거.','이 빛깔 좀 봐. 물론 네 눈이 더 반짝이지만.','집중이 안 됐는데도 붙었네. 네가 쳐다봐서 그래.','이런 날은 한잔해야지. 옆자리 비워 둘게.','잘했어! 상으로 내일도 나 보러 와도 돼.'],
 hi:['어서 와라! 오늘 불이 아주 좋다.','왔냐? 네 무기 냄새가 여기까지 나더라.','헤파이토흠이다. 흠! 좋은 이름이지?','뭘 두드려 줄까? 참고로 내 어깨는 안 된다.','머리 질끈 묶고 기다렸다. 앉아라.','오늘은 느낌이 좋아. 어제도 그랬지만.','빌딩은 네가, 쇠는 내가. 딱이지?','구경은 공짜, 두드리는 건 코인!'],
 hit:['땅땅, 그리고 땅! 이 박자가 비법이다.','으랏차차!','숨 참아라, 간다!','흠! 집중, 집중!','눈 깜빡이지 마!','팔뚝에 기운 모으는 중!'],
 poor:['코인이 모자라네. 빌딩 몇 채 부수고 와.','외상? 우리 가게에 그런 말은 없다.','주머니가 가볍네? 나가서 벌어 와!','불은 켜 둘 테니 코인 좀 구해 와라.'],
@@ -876,7 +879,7 @@ keep:['아이고, 종이 한 장 차이였는데!','으으, 거의 붙었는데 
 drop:['괜찮다. 쇠는 식었다가 더 단단해져.','한 걸음 물러난 거야. 멀리 뛰려고.','부서지진 않았잖아. 그거면 됐다.','기죽지 마. 나도 어제 세 번 내려갔다.','어깨 펴라. 네 무기는 아직 멋지다.','물 한잔 마시고 하자. 안 급해.','이런 날도 있는 거지. 해는 또 뜬다.','다음엔 내가 더 잘 두드려 볼게.','계단도 가끔 내려가야 운동이 되지.','실패도 다 경험이다. 진짜야.','토닥토닥. 망치 말고 손으로 해 주는 거다.','괜찮아, 아무도 못 봤어. 나만 봤다.','한 단계쯤이야. 금방 되찾자.','좋은 무기는 다 사연이 있는 법이야.','네 탓 아니다. 오늘 습도가 좀 높네.','잠깐 쉬어라. 불은 내가 지켜볼게.','이 정도로 꺾일 녀석이 아니야. 너도, 무기도.','속상하지? 군고구마 하나 줄까?','천천히 가도 된다. 빌딩은 도망 안 가.','여기까지 온 것도 대단한 거다.']};
 /* 같은 말이 이어지지 않게 한 바퀴를 다 돈 뒤에 다시 섞는다 */
 const sbag={};let mood='idle',moodT=0;
-function talk(k){let b=sbag[k];if(!b||!b.length){const last=b?.last;b=sbag[k]=SAY[k].map((_,i)=>i).sort(()=>Math.random()-.5);if(b.length>1&&b[b.length-1]===last)b.reverse()}const i=b.pop();b.last=i;mood={hi:'idle',poor:'keep',save:'win'}[k]||k;moodT=0;const e=$('sp');$('spt').textContent=SAY[k][i];e.className='';void e.offsetWidth;e.className='pop '+mood}
+function talk(k0){let k=k0;if(sv.w.lv>=10&&(k==='hi'||k==='win')&&Math.random()<.55)k=Math.random()<.5?'sweet':k==='hi'?'sweetHi':'sweetWin';let b=sbag[k];if(!b||!b.length){const last=b?.last;b=sbag[k]=SAY[k].map((_,i)=>i).sort(()=>Math.random()-.5);if(b.length>1&&b[b.length-1]===last)b.reverse()}const i=b.pop();b.last=i;mood={hi:'idle',poor:'keep',save:'win'}[k0]||k0;moodT=0;const e=$('sp');$('spt').textContent=SAY[k][i];e.className='';void e.offsetWidth;e.className='pop '+mood}
 /* 붉은 머리의 대장장이. 원점은 가슴, 화덕 빛은 +x 쪽에서 온다 (그릴 때 좌우를 뒤집는다) */
 const SK='#e8a67c',SK2='#c47a55',SK3='#ffd2a4',LE='#6a432a',LE2='#3f2618',LE3='#a8713f',HA='#b8341f',HA2='#6b1814',HA3='#ff8a45';
 const gr=(x,x0,y0,x1,y1,...c)=>{const g=x.createLinearGradient(x0,y0,x1,y1);c.forEach((q,i)=>g.addColorStop(i/(c.length-1),q));return g};
