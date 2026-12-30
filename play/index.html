@@ -461,7 +461,7 @@ const ge=EL.map(e=>soft(e.c));
 
 /* ---------- 무기 그림: 손잡이가 (0,0), 끝이 +x. 아홉 번 변신한다 ---------- */
 const FL=[0,3,5,8,10,13,15,18,20],form=l=>{let f=0;while(f<8&&l>=FL[f+1])f++;return f};
-const FN=[['녹슨 검','강철 검','여명검','룬 새긴 검','기사왕의 검','월광검','천공검','성좌의 검','종언의 검'],
+const FN=[['녹슨 검','강철 검','여명검','룬 새긴 검','기사왕의 검','빙하의 검','화산의 검','성좌의 검','종언의 검'],
  ['낡은 몽둥이','무쇠 몽둥이','가시 몽둥이','룬 몽둥이','도깨비 방망이','대왕 방망이','산울림 방망이','별 깨는 방망이','천지개벽 방망이'],
  ['무딘 단검','강철 단검','송곳니 단검','룬 단검','그림자 쌍검','달그림자 쌍검','유성 쌍검','성운 쌍검','무한의 쌍검'],
  ['마른 지팡이','수정 지팡이','정령의 지팡이','룬 지팡이','현자의 지팡이','대현자의 지팡이','별무리 지팡이','은하의 지팡이','창세의 지팡이'],
@@ -476,7 +476,7 @@ function star(x,X,Y,r,c,a=0){x.fillStyle=c;x.beginPath();for(let i=0;i<8;i++){co
 const WM={0: [600, 428, 213], 1: [600, 368, 197], 2: [600, 436, 218], 3: [600, 352, 174], 4: [600, 412, 205], 5: [600, 314, 166], 6: [600, 345, 193]},WX=[[-16,96],[-16,92],[-15,60],[-42,106],[-20,100],[-48,122],[-17,116]],WI=[];
 function wImg(k){if(!WI[k]){const i=WI[k]=new Image();i.onload=()=>{if(typeof forgeUI==='function'&&mode==='forge'&&tab==='shop')forgeUI()};i.src='weapons/'+k+'.webp'}return WI[k].complete&&WI[k].naturalWidth?WI[k]:null}
 /* 맞추기 값: [크기, 좌우, 위아래, 각도]. 키 '0'은 무기 전체, '0-3'은 그 무기의 네 번째 모습. all은 모든 화면, forge는 대장간, card는 자랑 카드. 맞추기 화면에서 만든 값을 여기에 넣는다 */
-const FIT={"all":{},"forge":{},"card":{}};let fitS=null;
+const WHT=[[0.46,0.45,0.45,0.51,0.52,0.59,0.51,0.65,0.99],[0.67,0.54,0.75,0.68,0.77,0.73,0.54,0.83,0.94],[0.42,0.39,0.44,0.42,0.42,0.51,0.52,0.45,0.99],[0.65,0.28,0.67,0.44,0.56,0.93,0.69,0.54,0.98],[0.84,0.86,0.86,0.87,0.87,0.99,0.95,0.88,0.98],[0.28,0.34,0.53,0.32,0.57,0.34,0.53,0.5,0.98],[0.52,0.73,0.76,0.76,0.78,0.76,0.95,0.85,0.98]];const FIT={"all":{},"forge":{},"card":{}};let fitS=null;
 function fitX(x,t,k,F){for(const q of[FIT[t][k],FIT[t][k+'-'+F]])if(q){x.translate(q[1],q[2]);x.rotate(q[3]*Math.PI/180);x.scale(q[0],q[0])}}
 function wSpr(x,k,F){const i=wImg(k);if(!i)return false;const[cw,ch,ax]=WM[k],[a,b]=WX[k],s=(b-a)/cw;x.save();if(fitS)fitX(x,fitS,k,F);fitX(x,'all',k,F);x.imageSmoothingQuality='high';x.drawImage(i,(F%3)*cw,(F/3|0)*ch,cw,ch,a,-ax*s,cw*s,ch*s);x.restore();return true}
 /* 그림 무기의 속성 효과: 불티, 서리, 번개 */
@@ -987,7 +987,7 @@ function artForge(dt,x,w,h,d){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.glob
   if(t){const z=W1*(.24+t*.05)+Math.sin(time*4)*6;x.globalAlpha=.38;x.drawImage(ge[k.e],ax-z/2,ay-z/2-6,z,z)}
   x.globalAlpha=1;x.globalCompositeOperation='source-over';
   /* 모루 위의 무기. 손잡이가 장갑 쪽을 향한다 */
-  {const fz=1+k.lv*.016,q0=WP[k.k].len,bk=k.k>2&&k.k<6?44:16,th=[14,16,14,36,34,20,18][k.k]*(.5+FF/16),hU=(WX[k.k][1]-WX[k.k][0])/WM[k.k][0]*WM[k.k][1]*(.5+.5*FF/8),sc=Math.min(W1*.6/((q0+bk)*fz),H1*.47/(hU*fz))*(1+Math.max(0,ev-1.5)*.35),X=PX(.8),Y=ay-Math.min(7,th*.22)*sc;
+  {const fz=1+k.lv*.016,q0=WP[k.k].len,bk=k.k>2&&k.k<6?44:16,th=[14,16,14,36,34,20,18][k.k]*(.5+FF/16),hU=(WX[k.k][1]-WX[k.k][0])/WM[k.k][0]*WM[k.k][1]*WHT[k.k][FF],sc=Math.min(W1*.6/((q0+bk)*fz),H1*.47/(hU*fz))*(1+Math.max(0,ev-1.5)*.35),X=PX(.8),Y=ay-Math.min(7,th*.22)*sc;
     x.fillStyle='#0009';x.beginPath();x.ellipse(PX(.62),PY(.634),W1*.13,4,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(.015);x.scale(-sc,sc);x.translate(bk*fz,0);fitS='forge';weapon(x,k,time);fitS=null;x.restore()}
   if(sw){swArm(x,ox,oy,s,aT);x.globalAlpha=1}else if(aQ==='hit'){/* 망치는 무기보다 앞에 */x.save();x.beginPath();x.moveTo(PX(.49),PY(.46));x.lineTo(PX(.572),PY(.455));x.lineTo(PX(.572),PY(.598));x.lineTo(PX(.503),PY(.6));x.lineTo(PX(.497),PY(.55));x.lineTo(PX(.44),PY(.545));x.lineTo(PX(.44),PY(.49));x.lineTo(PX(.49),PY(.5));x.clip();put('hit',1);x.restore();x.globalAlpha=1}
   if(fa){const u=C(fa.t/fa.T,0,1);x.globalCompositeOperation='lighter';x.save();x.translate(ax,ay);x.scale(1,.24);gl(0,0,W1*.27,.25+.6*u,'#ff9a3a');x.restore();if(j>.05)gl(PX(.535),PY(.61),W1*.2*(.5+j*.5),j*.95,'#fff0b0');x.globalAlpha=1;x.globalCompositeOperation='source-over'}
