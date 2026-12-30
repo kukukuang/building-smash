@@ -150,7 +150,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <h2 id="fn"></h2><p id="fs" aria-live="polite"></p>
     <p id="nx"></p><p id="rsk"></p><div id="pl"></div>
     <button class="go" id="en"></button>
-    <div class="opts"><label><input type="checkbox" id="ut"><span id="utl"></span></label><label><input type="checkbox" id="ud"><span id="udl"></span></label></div>
+    <div class="opts"><label><input type="checkbox" id="ut"><span id="utl"></span></label><label><input type="checkbox" id="ud"><span id="udl"></span></label><label><input type="checkbox" id="fast"><span>빠른 강화</span></label></div>
     <div class="row"><button class="sub hi" id="wpb">내 무기 자랑하기</button><button class="sub" id="sell"></button></div><p id="tr"></p>
   </div>
   <div id="t-shop" hidden></div><div id="t-bag" hidden><canvas id="bcv" width="300" height="240" aria-hidden="true"></canvas><p id="bres" aria-live="polite"></p><div id="bin"></div></div><div id="t-dex" hidden></div>
@@ -965,7 +965,7 @@ function forgeUI(){const w=sv.w,l=w.lv,full=l>=MAX;$('fc').textContent=N(sv.coin
   $('rsk').textContent=full?'':PD[l]?'실패하면 단계가 내려가거나 부서질 수 있어요.':PF[l]?'실패하면 한 단계 내려갈 수 있어요.':'실패해도 단계는 그대로예요.';
   const st=[['공격력',N(atk()),N(atk(l+1))],['공격 속도',`초당 ${(1/spd()).toFixed(1)}회`,`${(1/spd(l+1)).toFixed(1)}회`],['사거리',N(140*rng()),N(140*rng(l+1))],['치명타',`${crit().toFixed(1)}%`,`${crit(l+1).toFixed(1)}%`]];$('pl').innerHTML=st.map(([a,b,c])=>`<span><i>${a}</i>${b}${full?'':` → <b>${c}</b>`}</span>`).join('');
   $('en').textContent=full?'강화 완료':sv.coin<cost(l)?`${N(cost(l)-sv.coin)}코인 부족`:`+${l+1} 강화, ${N(cost(l))}코인`;$('en').disabled=full||!!fa||sv.coin<cost(l);
-  $('utl').textContent=`파괴 방지권 사용 (${sv.tick}장)`;$('ut').disabled=!sv.tick;if(!sv.tick)$('ut').checked=false;$('udl').textContent=`하락 방지권 사용 (${sv.dg}장)`;$('ud').disabled=!sv.dg;if(!sv.dg)$('ud').checked=false;
+  $('utl').textContent=`파괴 방지권 사용 (${sv.tick}장)`;$('ut').disabled=!sv.tick;if(!sv.tick)$('ut').checked=false;$('udl').textContent=`하락 방지권 사용 (${sv.dg}장)`;$('ud').disabled=!sv.dg;if(!sv.dg)$('ud').checked=false;$('fast').checked=sv.fast;
   $('sell').textContent=l<10?'판매는 +10부터':sure==='sell'?'정말 판매할까요?':`판매 ${N(price(l))}코인, 보너스 +${l}%`;$('sell').disabled=l<10||!!fa;
   for(const b of $('tabs').children){const o=b.dataset.t===tab;b.setAttribute('aria-selected',o);b.disabled=!!fa;$('t-'+b.dataset.t).hidden=!o}
   $('fx').disabled=!!fa;
@@ -999,7 +999,7 @@ function enhance(){const w=sv.w,l=w.lv;if(fa||l>=MAX||sv.coin<cost(l))return;aud
   else{if(r==='drop')nw.lv--;m=(r==='save'?'방지권이 파괴를 막았어요.':r==='hold'?'방지권이 하락을 막았어요.':r==='drop'?`한 단계 내려가 +${nw.lv}${[2,4,5,9].includes(nw.lv%10)?'가':'이'} 되었어요.`:'강화 단계 유지.')}
   /* 결과는 연출 전에 저장한다 */
   if(big)m='대성공! '+m;if(r==='win'&&PS[l]<=20)m=`${PS[l]}%를 뚫었어요! `+m;
-  sv.w=nw;save();sv.w=w;const hd=[.32,.74,1.3];fa={t:0,n:0,r,nw,m,q,h:hd,ev:r==='win'&&form(nw.lv)>form(l),T:1.55};msg='두드리는 중...';sure='';talk('hit');forgeUI()}
+  sv.w=nw;save();sv.w=w;const hd=sv.fast?[.16,.38,.64]:[.32,.74,1.3];fa={t:0,n:0,r,nw,m,q,h:hd,ev:r==='win'&&form(nw.lv)>form(l),T:sv.fast?.78:1.55};msg='두드리는 중...';sure='';talk('hit');forgeUI()}
 /* 대장간 일러스트. 그림을 못 불러오면 코드로 그린 장면을 대신 쓴다 */
 const ART={},ARN=['idle','hit','win','lose','keep','drop'];let artS=0,aP='idle',aQ='idle',aT=1;
 function loadArt(){if(artS)return;artS=1;let n=0;ARN.forEach(k=>{const i=new Image();i.onload=()=>{ART[k]=i;if(++n===ARN.length){artS=2;swLoad()}};i.onerror=()=>{artS=3};i.src='smith/'+k+'.webp'})}
@@ -1016,7 +1016,7 @@ function artForge(dt,x,w,h,d){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.glob
   /* 그림 고르기: 두드릴 때는 치켜든 그림과 내려친 그림을 번갈아 쓴다 */
   let pic='idle';if(fa){const nx=fa.h[fa.n],since=fa.n?fa.t-fa.h[fa.n-1]:9;pic=fa.n>=fa.h.length||since<Math.min(.13,((nx??9)-(fa.h[fa.n-1]??0))*.5)?'hit':'idle'}else if(moodT<5&&ART[mood])pic=mood==='hit'?'idle':mood;
   const sw=fa&&SW.n===2&&ART.hit;if(sw){pic='hit';SW.p=SW.f;SW.f=swU(fa)}
-  if(pic!==aQ){aP=aQ;aQ=pic;aT=0}aT=Math.min(1,aT+dt/(sw?(.14):pic==='hit'?.02:fa?.07:.2));
+  if(pic!==aQ){aP=aQ;aQ=pic;aT=0}aT=Math.min(1,aT+dt/(sw?(sv.fast?.08:.14):pic==='hit'?.02:fa?.07:.2));
   const j=fa?.j||0,iw=1080,ih=814,s0=Math.max(w/iw,h/ih),s=s0*(1+.003*Math.sin(time*1.6)+j*.02),W1=iw*s,H1=ih*s,ox=(w-W1)*.55+(calm?0:R(-1,1)*j*2.5),oy=(h-H1)*.35+j*3,PX=u=>ox+u*W1,PY=v=>oy+v*H1,put=(n,a)=>{if(!ART[n]||a<=0)return;x.globalAlpha=a;x.drawImage(ART[n],ox,oy,W1,H1)};
   if(aT<1)put(aP,1);if(sw)swBody(x,ox,oy,s,aT);else put(aQ,aT);x.globalAlpha=1;
   /* 화덕과 횃불의 일렁임, 불티 */
@@ -1059,7 +1059,7 @@ function forgeDraw(dt){const w=fv.clientWidth,h=fv.clientHeight,d=Math.min(devic
   if(ev>0){const u=C((1.9-ev)*6,0,1)*C(ev*3,0,1);x.globalAlpha=u;x.textAlign='center';x.lineJoin='round';x.font='34px "Black Han Sans",sans-serif';x.lineWidth=8;x.strokeStyle='#140e0c';x.strokeText(wname(k),w/2,h-22);x.fillStyle='#fff6e6';x.fillText(wname(k),w/2,h-22);x.globalAlpha=1}
   if(fl>0&&!calm){x.globalAlpha=fl*.7;x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.globalAlpha=1}
 let fl=0,ev=0,tg=[];
-$('en').onclick=enhance;$('fx').onclick=closeForge;
+$('en').onclick=enhance;$('fx').onclick=closeForge;$('fast').onchange=e=>{sv.fast=e.target.checked;save()};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t&&!fa){tab=t;sure='';msg='';forgeUI()}};
 $('sell').onclick=()=>{const l=sv.w.lv;if(l<10||fa)return;if(sure!=='sell'){sure='sell';forgeUI();return}const o=wname(sv.w);sv.coin+=price(l);sv.bonus+=l/100;sv.w=roll();sure='';save();snd.coin();msg=`+${l} ${o} 판매 완료. 새 무기 ${J(WP[sv.w.k].n,'을','를')} 받았어요.`;forgeUI()};
 $('t-shop').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b)return;const id=b.dataset.buy,p=id==='r'?60:WP[+id.slice(1)].p;if(sv.coin<p)return;if(sure!==id){sure=id;forgeUI();return}
