@@ -958,7 +958,7 @@ function enhance(){const w=sv.w,l=w.lv;if(fa||l>=MAX||sv.coin<cost(l))return;aud
   else{nw.luck++;if(r==='drop')nw.lv--;m=(r==='save'?'방지권이 파괴를 막았어요.':r==='hold'?'방지권이 하락을 막았어요.':r==='drop'?`한 단계 내려가 +${nw.lv}${[2,4,5,9].includes(nw.lv%10)?'가':'이'} 되었어요.`:'강화 단계 유지.')+` 다음 성공률이 ${LUCK}% 올라요.`}
   /* 결과는 연출 전에 저장한다 */
   if(big)m='대성공! '+m;if(r==='win'&&PS[l]<=20)m=`${PS[l]}%를 뚫었어요! `+m;
-  sv.w=nw;save();sv.w=w;const hd=sv.fast?[.06,.17,.36]:l>=9?[.4,.66,1.62]:[.4,.66,1.36];fa={t:0,n:0,r,nw,m,q,h:hd,ev:r==='win'&&form(nw.lv)>form(l),T:sv.fast?.48:l>=9?1.86:1.6};msg='두드리는 중...';sure='';talk('hit');forgeUI()}
+  sv.w=nw;save();sv.w=w;const hd=sv.fast?[.32,.74,1.3]:l>=9?[.75,1.5,2.85]:[.75,1.5,2.55];fa={t:0,n:0,r,nw,m,q,h:hd,ev:r==='win'&&form(nw.lv)>form(l),T:sv.fast?1.55:l>=9?3.25:2.95};msg='두드리는 중...';sure='';talk('hit');forgeUI()}
 /* 대장간 일러스트. 그림을 못 불러오면 코드로 그린 장면을 대신 쓴다 */
 const ART={},ARN=['idle','hit','win','lose','keep','drop'];let artS=0,aP='idle',aQ='idle',aT=1;
 function loadArt(){if(artS)return;artS=1;let n=0;ARN.forEach(k=>{const i=new Image();i.onload=()=>{ART[k]=i;if(++n===ARN.length){artS=2;swLoad()}};i.onerror=()=>{artS=3};i.src='smith/'+k+'.webp'})}
@@ -966,8 +966,8 @@ setTimeout(loadArt,1200);
 /* 부드러운 망치질: 몸은 12장(swing.webp), 팔과 망치는 한 조각(arm.webp)을 팔꿈치에서 돌린다. u=0 내려친 자세, u=1 치켜든 자세 */
 const SW={n:0,f:1,p:0},SWE=[[290.0, 316.0], [287.0, 314.0], [283.5, 312.0], [280.5, 309.5], [277.5, 307.5], [274.0, 305.5], [271.0, 303.5], [268.0, 301.0], [265.5, 299.0], [263.0, 296.5], [260.5, 293.5], [258.5, 290.5]];for(const k of['swing','arm']){const i=new Image();i.onload=()=>{SW[k]=i;SW.n++};SW['_'+k]=()=>{i.src='smith/'+k+'.webp'}}
 let swReq=0;const swLoad=()=>{if(!swReq){swReq=1;SW._swing();SW._arm()}};
-function swU(f){const S=v=>{v=C(v,0,1);return v*v*(3-2*v)},h=f.h,n=f.n;if(n>=h.length){const q=(f.t-h[n-1])/.26;return q<1?.11*Math.sin(Math.PI*q):0}
-  const p=n?h[n-1]:0,g=h[n]-p,D=Math.min(.13,g*.45),top=n?C(g/.5,.45,1):1,v=(f.t-p)/(g-D);if(f.t>h[n]-D)return top*(1-Math.pow(C((f.t-h[n]+D)/D,0,1),1.9));return n?top*S(v*1.12):1-.05*Math.sin(Math.PI*S(v))}
+function swU(f){const S=v=>{v=C(v,0,1);return v*v*(3-2*v)},h=f.h,n=f.n;if(n>=h.length){const q=(f.t-h[n-1])/.36;return q<1?.11*Math.sin(Math.PI*q):0}
+  const p=n?h[n-1]:0,g=h[n]-p,D=Math.min(.21,g*.42),top=n?C(g/.72,.5,1):1,v=(f.t-p)/(g-D);if(f.t>h[n]-D)return top*(1-Math.pow(C((f.t-h[n]+D)/D,0,1),1.8));return n?top*S(v*1.06-.04):1-.05*Math.sin(Math.PI*S(v))}
 function swBody(x,ox,oy,s,a){const v=C(SW.f,0,1)*11,i=Math.min(10,v|0),q=(k,a)=>{x.globalAlpha=a;x.drawImage(SW.swing,(k%3)*728,(k/3|0)*512,728,512,ox+180*s,oy,728*s,512*s)};x.globalAlpha=a;x.drawImage(ART.hit,ox,oy,1080*s,814*s);q(i,a);if(v-i>.02)q(i+1,a*(v-i))}
 function swArm(x,ox,oy,s,a){const one=(u,al)=>{const v=C(u,0,1)*11,i=Math.min(10,v|0),t=v-i,A=SWE[i],B=SWE[i+1];x.save();x.globalAlpha=al;x.translate(ox+L(A[0],B[0],t)*s,oy+L(A[1],B[1],t)*s);x.rotate(-76*u*Math.PI/180);x.drawImage(SW.arm,(266-290)*s,(264-316)*s,345*s,244*s);x.restore()};
   const d=SW.p-SW.f;if(d>.08&&!calm)for(let i=4;i>0;i--)one(SW.f+d*i/4,a*(.34-i*.06));one(SW.f,a)}
@@ -975,7 +975,7 @@ function artForge(dt,x,w,h,d){x.setTransform(d,0,0,d,0,0);x.globalAlpha=1;x.glob
   /* 그림 고르기: 두드릴 때는 치켜든 그림과 내려친 그림을 번갈아 쓴다 */
   let pic='idle';if(fa){const nx=fa.h[fa.n],since=fa.n?fa.t-fa.h[fa.n-1]:9;pic=fa.n>=fa.h.length||since<Math.min(.13,((nx??9)-(fa.h[fa.n-1]??0))*.5)?'hit':'idle'}else if(moodT<5&&ART[mood])pic=mood==='hit'?'idle':mood;
   const sw=fa&&SW.n===2&&ART.hit;if(sw){pic='hit';SW.p=SW.f;SW.f=swU(fa)}
-  if(pic!==aQ){aP=aQ;aQ=pic;aT=0}aT=Math.min(1,aT+dt/(sw?(sv.fast?.05:.14):pic==='hit'?.02:fa?.07:.2));
+  if(pic!==aQ){aP=aQ;aQ=pic;aT=0}aT=Math.min(1,aT+dt/(sw?(sv.fast?.14:.28):pic==='hit'?.02:fa?.07:.2));
   const j=fa?.j||0,iw=1080,ih=814,s0=Math.max(w/iw,h/ih),s=s0*(1+.003*Math.sin(time*1.6)+j*.02),W1=iw*s,H1=ih*s,ox=(w-W1)*.55+(calm?0:R(-1,1)*j*2.5),oy=(h-H1)*.35+j*3,PX=u=>ox+u*W1,PY=v=>oy+v*H1,put=(n,a)=>{if(!ART[n]||a<=0)return;x.globalAlpha=a;x.drawImage(ART[n],ox,oy,W1,H1)};
   if(aT<1)put(aP,1);if(sw)swBody(x,ox,oy,s,aT);else put(aQ,aT);x.globalAlpha=1;
   /* 화덕과 횃불의 일렁임, 불티 */
